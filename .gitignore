@@ -9,17 +9,17 @@ __pycache__/
 build/
 dist/
 
-# checkpoints / weights (distributed via GitHub Releases)
+# checkpoints / weights are not tracked
 *.pth
 *.pt
 
-# data / caches / logs
-data/
-dataset/
-datasets/
-logs/
-runs/
-outputs/
+# local data, caches and logs (root level only)
+/data/
+/dataset/
+/datasets/
+/logs/
+/runs/
+/outputs/
 *.jsonl
 *.npy
 
