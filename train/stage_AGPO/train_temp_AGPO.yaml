@@ -1,0 +1,111 @@
+CUDA_VISIBLE_DEVICES: '0'
+agpo_seed_source: clean_bank
+aux_loss_ramp_epochs: 4
+aux_loss_warmup_epochs: 2
+batch_size: 6
+cudnn_benchmark: true
+cudnn_deterministic: false
+data_base: ${DATA_ROOT}
+sv_dir: ${DATA_ROOT}/superV_v2
+eval_only: false
+fast_mode: true
+encoder_feat_layer: 3
+update_sv_cap: 10000
+update_sv_sample: 10000
+train_sv_cap: 8000
+init_checkpoint: ''
+init_optimizer: ''
+pl_state_init_path: ''
+prototype_init_path: ''
+load_prototype_init: false
+scene_flow_checkpoint: ${WORK_ROOT}/spflow/SPFlowNet_without_occ.pth
+scene_flow_enabled: true
+scene_flow_offline_dir: ${DATA_ROOT}/scene_flow_spflownet
+scene_flow_offline_only: true
+scene_flow_offline_save_miss: false
+scene_flow_cache_max: 2048
+lambda_cg: 0.8
+lambda_proto: 0.05
+lambda_sg: 0.2
+learning_rate: 0.001
+log_pos: ${WORK_ROOT}/logs
+max_points_update: 300000
+max_train_steps: 0
+max_update_steps: 260
+max_val_steps: 0
+mid_data_base_format: ${WORK_ROOT}/mid_{}
+proto_temperature: 0.07
+prototype_ema: 0.95
+prototype_min_samples: 8
+pseudo_update_start_epoch: 10
+run_name: agpo
+sample_interval: 20
+seed: 42
+seed_bank_copy_mode: if_empty
+seed_bank_dir: ${WORK_ROOT}/seed_bank
+seed_bank_dynamic_floor: 0.0
+seed_bank_enabled: true
+seed_bank_freeze_committed: false
+seed_bank_init_copy_from_spp: true
+seed_bank_min_confidence: 0.7
+seed_bank_votes_new: 2
+seed_bank_votes_relabel: 2
+skip_initial_update: false
+skip_val: false
+split_override:
+  train:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 9
+  - 10
+  valid:
+  - 8
+  test:
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  - 21
+spp_phase1_data_base: ''
+spp_phase1_mid_data_base_format: ''
+spp_phase1_seed_bank_dir: ${DATA_ROOT}/mid_stage_SPP_OT
+start_epoch: 0
+sv_group_differentiable: true
+torch_num_threads: 4
+training_epochs: 90
+update_rate: 10
+update_seq_roundrobin: true
+val_interval: 1
+use_activated_aux_loss: false
+graph_mode: sg_cg
+checkpoint_keep_last: 1
+gcn_freeze: false
+hsag_tau: 0.95
+hsag_seed_anchor: 0.95
+hsag_seed_mode: soft
+hsag_update_mode: eq7
+hsag_clg_first: true
+hsag_prototype_enabled: true
+hsag_prototype_weight: 0.2
+hsag_prototype_temperature: 0.2
+hsag_source_threshold: 0.2
+hsag_source_smooth: 2.0
+hsag_positive_residual: false
+hsag_beta_relax: 0.2
+hsag_beta_scale: 16.0
+strict_submission_gate: true
+temporal_gate_enabled: false
+temporal_cache_path: ${WORK_ROOT}/temporal_cache
+temporal_frame_lru: 128

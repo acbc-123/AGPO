@@ -1,0 +1,12 @@
+CUDA_VISIBLE_DEVICES: "0"
+
+data_base: "${DATA_ROOT}"
+sv_dir: "${DATA_ROOT}/superV_v2"
+
+log_pos: "${WORK_ROOT}/iwpc"
+mid_data_base_format: "mid_{}_OT"
+
+batch_size: 2
+sample_interval: 100
+update_rate: 30
+training_epochs: 90

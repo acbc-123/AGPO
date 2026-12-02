@@ -1,0 +1,11 @@
+# Core
+torch>=2.0
+numpy
+scipy
+PyYAML
+tqdm
+scikit-learn
+
+# Sparse convolution backbone (must match the CUDA/torch build)
+# See README: build MinkowskiEngine from source against the same CUDA version.
+MinkowskiEngine==0.5.4

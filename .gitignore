@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# build artifacts
+*.egg
+*.egg-info/
+*.so
+build/
+dist/
+
+# checkpoints / weights (distributed via GitHub Releases)
+*.pth
+*.pt
+
+# data / caches / logs
+data/
+dataset/
+datasets/
+logs/
+runs/
+outputs/
+*.jsonl
+*.npy
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
