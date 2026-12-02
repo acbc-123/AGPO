@@ -12,11 +12,6 @@ stored in the repository.
 Place the file at `pretrained/pretrain-v1-42-ep200.pth`; both training stages read this
 path.
 
-## Evaluation checkpoints
-
-The checkpoints behind the reported numbers are not distributed with this repository.
-They are available from the authors on request.
-
 ## Scene flow weights
 
 The scene-flow weights (`SPFlowNet_without_occ.pth`) are only needed to regenerate the

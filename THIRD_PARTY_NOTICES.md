@@ -27,5 +27,18 @@ licence text that applies to the corresponding files.
 
 SemanticKITTI is used under its own terms; download it from
 <http://www.semantic-kitti.org>. The backbone checkpoint used to initialise training is
-obtained from the W4DTS project; the evaluation checkpoints are available from the authors
-on request.
+obtained from the W4DTS project.
+
+## License texts
+
+Verbatim copies of the upstream licences are provided under `licenses/`:
+
+| File | Applies to | Licence |
+|---|---|---|
+| `licenses/MIT-SPFlowNet.txt` | `AGPO/spflownet_github/` | MIT |
+| `licenses/MIT-semantic-kitti-api.txt` | `AGPO/utils/np_ioueval.py` | MIT |
+| `licenses/FLOT.txt` | `AGPO/utils/gconv.py`, `AGPO/utils/graph.py` | FLOT licence (Valeo) |
+| `licenses/GPL-3.0-PointPWC.txt` | `AGPO/utils/pointconv_util.py` | GPL-3.0 |
+
+The supervoxel binary and the SPNet-derived point operators are redistributed as
+distributed by their respective projects, cited above.

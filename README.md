@@ -29,6 +29,7 @@ below are compiled against the same toolchain.
 
 ```bash
 pip install -r requirements.txt
+pip install -e .
 ```
 
 The backbone imports a custom CUDA extension that has to be compiled once (requires
@@ -62,9 +63,13 @@ python AGPO/tools/get_supervoxel_kitti.py
 python AGPO/tools/gen_sample_point_v2_kitti.py
 ```
 
-Both intermediate products are generated locally, so nothing has to be downloaded.
 The supervoxel step calls the prebuilt Linux x86-64 binary shipped under
 `AGPO/tools/superV/supervoxel_vk` (supervoxel resolution 0.6 m).
+
+The initial supervoxels and the sampled points used in our experiments are available
+[here](https://drive.google.com/drive/folders/1d2AQjE-22F44fjtSLYo4ra_EfD5mD2Lk?usp=sharing),
+as released with the [W4DTS](https://github.com/dante0shy/W4DTS) baseline. Unzip them into
+`${DATA_ROOT}` so that `superV_v2/` and `sv_sample_point_v3/` sit next to `sequences/`.
 
 Precompute the scene-flow cache with the frozen SPFlowNet (see
 [`AGPO/spflownet_github`](AGPO/spflownet_github) and the weights link in `pretrained/README.md`):
@@ -108,14 +113,13 @@ python train/stage_AGPO/train_temp_AGPO.py \
   --config train/stage_AGPO/train_temp_AGPO.yaml
 ```
 
-The schedule used for the reported results is: pseudo-label update every 10 epochs,
+The shipped schedule is: pseudo-label update every 10 epochs,
 first update at epoch 10, 90 epochs in total, at most 260 update steps per round.
 
 ## Evaluation
 
-`train/validation/eval_AGPO_iou.py` evaluates a checkpoint on the labelled split and
-reports per-class IoU and mIoU. The checkpoints behind the reported numbers are not
-included in this repository; they are available from the authors on request.
+`train/validation/eval_AGPO_iou.py` evaluates a checkpoint produced by the two-stage
+pipeline above on the labelled SemanticKITTI split and reports per-class IoU and mIoU.
 
 ## Code Structure
 
