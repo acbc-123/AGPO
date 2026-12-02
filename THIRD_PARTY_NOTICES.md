@@ -14,6 +14,7 @@ licence text that applies to the corresponding files.
 | `AGPO/utils/pointconv_util.py` | PointPWC-Net — <https://github.com/DylanWusee/PointPWC> |
 | `AGPO/utils/modules.py` | SPNet — <https://github.com/fpthink/SPNet> |
 | `AGPO/utils/np_ioueval.py` | SemanticKITTI evaluation tools — <https://github.com/PRBonn/semantic-kitti-api> |
+| `AGPO/tools/superV/supervoxel_vk` | voxel-based supervoxel segmentation tool, as distributed with the W4DTS baseline — <https://github.com/dante0shy/W4DTS> |
 
 ## External dependencies
 

@@ -66,7 +66,9 @@ def supervoxel_gen(data):
 if __name__ == "__main__":
 
     data_list = glob.glob(os.path.join(data_dir, "*", "velodyne", "*"))
-    data_list = [x for x in data_list if int(x.split("/")[-3]) < 3]
+    seq_max = int(os.environ.get("SEQ_MAX", "-1"))
+    if seq_max >= 0:
+        data_list = [x for x in data_list if int(x.split("/")[-3]) <= seq_max]
 
     with ProcessPoolExecutor(max_workers=4) as excuter:
         excuter.map(supervoxel_gen, data_list)

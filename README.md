@@ -62,6 +62,10 @@ python AGPO/tools/get_supervoxel_kitti.py
 python AGPO/tools/gen_sample_point_v2_kitti.py
 ```
 
+Both intermediate products are generated locally, so nothing has to be downloaded.
+The supervoxel step calls the prebuilt Linux x86-64 binary shipped under
+`AGPO/tools/superV/supervoxel_vk` (supervoxel resolution 0.6 m).
+
 Precompute the scene-flow cache with the frozen SPFlowNet (see
 [`AGPO/spflownet_github`](AGPO/spflownet_github) and the weights link in `pretrained/README.md`):
 

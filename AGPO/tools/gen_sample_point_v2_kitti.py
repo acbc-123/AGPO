@@ -63,7 +63,7 @@ def fd_sample(points,clusters,potential_id,sm):
     for i, c in potential_id:
         mean = points[clusters[2]==i].mean(0).reshape(-1,3)
         mean_list.append(mean)
-    rstart = random.randint(0,len(mean_list))
+    rstart = random.randint(0, max(0, len(mean_list) - 1))
     mean_list = np.vstack(mean_list)
     D = pairwise_distances(mean_list, metric='euclidean')
     sample = getGreedyPerm(D,rstart)
@@ -144,26 +144,16 @@ if __name__ == "__main__":
 
     data_list = glob.glob(os.path.join(data_dir, "*", "velodyne", "*"))
     data_list = [x for x in data_list if int(x.split("/")[-3]) <= 10]
+    data_list.sort()
+    print("frames: {}".format(len(data_list)))
 
-    executor = ThreadPoolExecutor(max_workers=8)
-
-    while data_list:
-        if not os.path.exists(
-            data_list[0].replace(data_dir, sv_dir).replace("velodyne", "superV").replace(".bin", ".npy")
-        ):
-            sys.stdout.write("wait for new: {} left\n".format(len(data_list)))
-            sys.stdout.flush()
-            time.sleep(600)
-            continue
-        data = data_list[0]
-
-        executor.submit(supervoxel_gen,data)
-        data_list.pop(0)
-        if not len(data_list) % 128:
-            sys.stdout.write("now: {} left\n".format(len(data_list)))
-            sys.stdout.flush()
-            executor.shutdown(wait=True)
-            executor = ThreadPoolExecutor(max_workers=8)
-        break
-    sys.stdout.write("finish!\n")
-    sys.stdout.flush()
+    done = 0
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        futures = [executor.submit(supervoxel_gen, d) for d in data_list]
+        for f in futures:
+            f.result()
+            done += 1
+            if done % 100 == 0:
+                sys.stdout.write("done {}/{}\n".format(done, len(data_list)))
+                sys.stdout.flush()
+    print("finish!")
