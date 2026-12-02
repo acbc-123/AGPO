@@ -33,11 +33,12 @@ def _load_yaml(path: str) -> Dict:
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
-def _agpo_log_dir_from_config(config_yaml: Dict, script_dirname: str) -> str:
-    log_pos = config_yaml["log_pos"]
-    log_pos = os.path.join(log_pos, script_dirname)
-    log_path = os.path.join(log_pos, "snap")
+def _agpo_log_dir_from_config(config_yaml: Dict) -> str:
+    log_path = os.path.join(config_yaml["log_pos"], "snap")
     exp_name = "unet_{}_AGPO".format(1 / 20)
+    run_name = str(config_yaml.get("run_name", "") or "").strip()
+    if run_name:
+        exp_name = "{}_{}".format(exp_name, run_name)
     return os.path.join(log_path, exp_name)
 
 def _parse_epoch_from_ckpt(path: str) -> Optional[int]:
@@ -172,9 +173,7 @@ def main() -> None:
     scale = (1 / 20, 1 / 20, 1 / 20)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    log_dir = _agpo_log_dir_from_config(
-        config_yaml, os.path.dirname(os.path.abspath(__file__)).split("/")[-1]
-    )
+    log_dir = _agpo_log_dir_from_config(config_yaml)
     if args.checkpoint:
         ckpt = args.checkpoint
         reason = "user-specified checkpoint"
